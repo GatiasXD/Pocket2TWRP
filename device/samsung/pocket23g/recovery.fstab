@@ -1,0 +1,11 @@
+# mount point   fstype   device                                                    [device2]   flags
+/boot           emmc     /dev/block/platform/sprd-sdhci.3/by-name/KERNEL
+/recovery       emmc     /dev/block/platform/sprd-sdhci.3/by-name/RECOVERY
+/system         ext4     /dev/block/platform/sprd-sdhci.3/by-name/system
+/data           ext4     /dev/block/platform/sprd-sdhci.3/by-name/userdata
+/cache          ext4     /dev/block/platform/sprd-sdhci.3/by-name/CSC
+/efs            ext4     /dev/block/platform/sprd-sdhci.3/by-name/efs                            flags=display="EFS"
+/productinfo    ext4     /dev/block/platform/sprd-sdhci.3/by-name/prodnv                          flags=display="Productinfo"
+/preload        ext4     /dev/block/platform/sprd-sdhci.3/by-name/HIDDEN                         flags=display="Preload"
+/modem          emmc     /dev/block/platform/sprd-sdhci.3/by-name/MODEM                          flags=backup=1;display="Modem"
+/external_sd    vfat     /dev/block/mmcblk1p1             /dev/block/mmcblk1                     flags=display="Micro SDcard";storage;wipeingui;removable

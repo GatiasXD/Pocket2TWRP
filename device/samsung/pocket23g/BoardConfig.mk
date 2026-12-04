@@ -1,0 +1,46 @@
+LOCAL_PATH := device/samsung/pocket23g
+
+# Platform (Spreadtrum SC7715A, Cortex-A7)
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a7
+TARGET_CPU_SMP := true
+TARGET_BOARD_PLATFORM := scx15
+TARGET_BOOTLOADER_BOARD_NAME := SC7715A
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_RADIOIMAGE := true
+
+# Kernel: el del recovery stock (3.10.17), valores sacados del header de recovery.img
+TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --second_offset 0x00f00000 --tags_offset 0x00000100
+
+# Particiones (verificadas con by-name y /proc/partitions del equipo):
+# KERNEL = mmcblk0p20 (16 MB), RECOVERY = mmcblk0p21 (16 MB), system = mmcblk0p23 (1.5 GB)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1572864000
+BOARD_FLASH_BLOCK_SIZE := 131072
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/recovery.fstab
+
+# TWRP
+TW_THEME := portrait_mdpi
+RECOVERY_SDCARD_ON_DATA := false
+BOARD_HAS_NO_SELECT_BUTTON := true
+TW_USE_TOOLBOX := true
+TW_NO_USB_STORAGE := false
+TW_BRIGHTNESS_PATH := /sys/class/backlight/sprd_backlight/brightness
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 160
+TW_EXTERNAL_STORAGE_PATH := "/external_sd"
+TW_EXTERNAL_STORAGE_MOUNT_POINT := "external_sd"
+TW_HAS_DOWNLOAD_MODE := true
+TW_INCLUDE_CRYPTO := false
+TW_EXCLUDE_SUPERSU := true
+TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+TW_DEVICE_VERSION := 1
